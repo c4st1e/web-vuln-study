@@ -12,8 +12,14 @@
 
 ## 풀이
 
-같은 연결의 첫 요청은 정상 Host로 검증을 통과시키고, 이후 요청에 악성 Host를 넣는다(연결 재사용).
+첫 요청의 Host만 검증하고 같은 커넥션의 후속 요청은 재검증하지 않는(connection state) 허점을 노린다.
+
+1. `GET /`를 Repeater로 보내 경로를 `/admin`, Host를 `192.168.0.1`로 바꿔 보낸다 → 홈으로 리다이렉트(직접은 막힘).
+2. 탭을 복제해 둘을 한 그룹에 넣는다. 첫 탭은 경로 `/`, Host를 정상 랩 호스트로 되돌린다.
+3. Send mode를 "Send group in sequence (single connection)"로, `Connection: keep-alive`로 설정.
+4. 순차 전송 → 두 번째 요청(`/admin`, Host 192.168.0.1)이 관리자 패널 접근 성공.
+5. 응답의 삭제 폼에서 action(`/admin/delete`), input(`username`), CSRF 토큰을 확인하고, 두 번째 탭에서 carlos 삭제 요청을 같은 방식으로 보낸다.
 
 ## 포인트
 
-- 고급 랩. 첫 요청만 검증하는 상태 기반 결함.
+- 커넥션 첫 요청만 Host를 검증 → 같은 커넥션의 후속 요청에 내부 Host(192.168.0.1)를 넣어 접근 통제 우회.

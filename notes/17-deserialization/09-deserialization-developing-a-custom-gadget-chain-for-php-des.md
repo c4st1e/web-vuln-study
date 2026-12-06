@@ -12,8 +12,24 @@ PHP 역직렬화용 커스텀 가젯 체인 제작.
 
 ## 풀이
 
-소스의 매직 메서드(`__wakeup`,`__destruct` 등)를 엮어 임의 동작을 유도.
+`.php~` 백업으로 소스를 얻어 `__wakeup`/`__get` 매직 메서드 체인을 조립한다.
+
+1. 세션 쿠키가 직렬화 PHP 객체임을 확인. `/cgi-bin/libs/CustomTemplate.php~`로 소스 획득.
+2. 소스 분석:
+   - `CustomTemplate.__wakeup()`이 `default_desc_type`과 `desc`로 새 `Product`를 만든다.
+   - `DefaultMap.__get()`이 존재하지 않는 속성 접근 시 `call_user_func($callback, $name)`을 호출한다.
+3. 가젯 체인: `CustomTemplate` 객체에서
+
+```
+CustomTemplate->default_desc_type = "rm /home/carlos/morale.txt";
+CustomTemplate->desc = DefaultMap;
+DefaultMap->callback = "exec"
+```
+
+4. 데이터 흐름상 `Product` 생성자가 `DefaultMap`에서 `default_desc_type`을 읽으려다 `__get` → `exec("rm /home/carlos/morale.txt")`가 실행된다.
+5. 이 객체를 직렬화해 세션 쿠키로 보낸다.
 
 ## 포인트
 
-- 고급 랩. 클래스 간 호출 흐름을 직접 설계.
+- 매직 메서드(`__wakeup`, `__get`)와 `call_user_func`를 연결해 RCE 가젯 체인을 직접 구성.
+- `.php~` 백업 파일 트릭으로 소스를 확보하는 것이 출발점.

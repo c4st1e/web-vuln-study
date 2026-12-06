@@ -12,8 +12,19 @@
 
 ## 풀이
 
-Intruder로 응답 길이/문구의 아주 작은 차이(마침표 유무 등)를 관찰해 유효 계정을 찾는다.
+1. 틀린 자격증명으로 로그인 시도 후 `POST /login`을 Intruder로 보내고 `username`을 페이로드 위치로 둔다.
+2. 후보 사용자명 목록을 Simple list로 넣는다.
+3. Settings > Grep - Extract에서 에러 메시지 `Invalid username or password.`를 추출 규칙으로 추가하고 공격 시작.
+4. 결과를 추출 컬럼으로 정렬하면 **한 응답만 미묘하게 다르다** — 마침표 대신 끝에 공백이 붙은 오타. 그 사용자명을 기록.
+5. 해당 사용자명을 고정하고 `password`에 페이로드 위치를 둔 뒤 비밀번호 목록으로 브루트포스:
+
+```
+username=identified-user&password=§invalid-password§
+```
+
+6. 302(또는 길이 다른) 응답의 비밀번호로 로그인.
 
 ## 포인트
 
-- Grep-Match/Length 컬럼으로 차이를 정렬.
+- 유효 사용자명일 때 에러 문구가 미세하게 달라지는(공백 하나) 차이로 사용자 열거.
+- Grep-Extract 정렬로 "다른 하나"를 찾는 것이 핵심.

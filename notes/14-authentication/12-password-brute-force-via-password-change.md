@@ -12,8 +12,18 @@
 
 ## 풀이
 
-현재 비밀번호가 틀렸을 때 응답/동작 차이를 이용해, 변경 폼으로 carlos의 비밀번호를 대입한다.
+비밀번호 변경 폼이 username을 hidden으로 받고, 현재 비밀번호 오류 시 새 비밀번호 두 값이 다르면 `New passwords do not match`, 같으면 계정 잠금으로 **응답이 갈린다**. 이 차이로 현재 비밀번호를 열거한다.
+
+1. 현재 비밀번호를 맞게, 새 비밀번호 두 개를 다르게 넣은 `POST /my-account/change-password`를 Intruder로 보낸다.
+2. `username=carlos`로 바꾸고 `current-password`에 페이로드 위치, 새 비밀번호 둘은 서로 다른 값 고정:
+
+```
+username=carlos&current-password=§incorrect-password§&new-password-1=123&new-password-2=abc
+```
+
+3. 비밀번호 목록을 넣고, `New passwords do not match`를 grep match로 플래그.
+4. 그 메시지가 뜬 응답의 비밀번호가 carlos의 현재 비밀번호 → 그 값으로 로그인.
 
 ## 포인트
 
-- 변경 기능의 오류 처리 차이를 사이드채널로 사용.
+- 틀린 비번: 보통 에러. 맞는 비번 + 새 비번 불일치: "불일치" 메시지. 이 응답 차이가 오라클이 된다.

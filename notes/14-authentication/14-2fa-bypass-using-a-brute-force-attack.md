@@ -12,8 +12,22 @@
 
 ## 풀이
 
-Burp 매크로로 로그인 세션을 유지하며 4자리 2FA 코드를 0000~9999 전수 대입.
+2FA 코드를 2회 틀리면 로그아웃되므로, Burp 세션 핸들링 매크로로 매 요청 전 자동 재로그인시키며 4자리 코드를 브루트포스한다.
+
+1. carlos로 로그인해 2FA 과정을 확인한다.
+2. Settings > Sessions > Add로 세션 핸들링 규칙 추가. Scope를 Include all URLs로.
+3. Rule Actions > Add > Run a macro. 매크로 레코더에서 다음 3요청 선택:
+
+```
+GET /login
+POST /login
+GET /login2
+```
+
+4. Test macro로 마지막 응답이 "4자리 코드 입력" 페이지인지 확인(= 매크로 정상).
+5. `POST /login2`를 Intruder로 보내 `mfa-code`에 0000–9999 Numbers 페이로드, Resource pool 동시요청 1로 두고 공격. 매크로가 매 시도 전 자동 로그인한다.
+6. 302 응답의 코드로 My account 진입.
 
 ## 포인트
 
-- 고급 랩. 세션 유지 매크로 + Intruder가 필요.
+- 코드 2회 실패 → 로그아웃 방어를, 세션 핸들링 매크로의 자동 재로그인으로 무력화해 전수 대입.

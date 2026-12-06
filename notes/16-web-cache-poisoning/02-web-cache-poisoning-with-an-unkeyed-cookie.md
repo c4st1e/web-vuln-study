@@ -12,8 +12,19 @@
 
 ## 풀이
 
-특정 쿠키가 응답에 반영되고 키에 없으면, 그 쿠키 값에 payload를 넣어 캐시에 심는다.
+`fehost` 쿠키 값이 응답의 JS 문자열에 반영되는데, 이 쿠키가 캐시 키에 포함되지 않는다(unkeyed).
+
+1. 홈을 열어 `fehost=prod-cache-01` 쿠키가 응답의 큰따옴표 JS 객체 안에 반영됨을 확인한다.
+2. Repeater로 보내 cache-buster 쿼리 파라미터를 추가하고, `fehost` 값을 임의 문자열로 바꿔 반영을 확인한다.
+3. XSS 페이로드를 쿠키에 넣는다:
+
+```
+fehost=someString"-alert(1)-"someString
+```
+
+4. 응답에 페이로드가 반영되고 `X-Cache: hit`가 뜰 때까지 재전송한다.
+5. cache-buster를 제거하고 재전송해 정식 캐시를 오염시키면, 피해자 방문 시 `alert()`가 실행된다.
 
 ## 포인트
 
-- 쿠키가 unkeyed인 경우.
+- unkeyed 쿠키가 응답에 반영되면, 그 값으로 캐시를 오염시켜 모든 방문자에게 XSS를 전파.

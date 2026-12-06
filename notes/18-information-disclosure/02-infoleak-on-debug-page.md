@@ -12,8 +12,11 @@
 
 ## 풀이
 
-`/robots.txt`나 콘텐츠 디스커버리로 디버그 페이지를 찾고, 환경변수/비밀을 확인.
+1. 홈을 방문한 뒤 Target > Site map에서 랩 최상위 항목을 우클릭 → Engagement tools > Find comments.
+2. 홈페이지에 "Debug" 링크가 담긴 HTML 주석이 있고, `/cgi-bin/phpinfo.php`를 가리킨다.
+3. 그 항목을 Repeater로 보내 요청하면 `phpinfo` 출력에 `SECRET_KEY` 환경변수가 노출된다.
+4. "Submit solution"에 `SECRET_KEY`를 제출한다.
 
 ## 포인트
 
-- 디버그 토글/페이지가 운영에 남아 있는 결함.
+- HTML 주석에 남은 디버그 링크 → `phpinfo.php`가 환경변수·비밀을 통째로 노출. Find comments로 빠르게 발견.

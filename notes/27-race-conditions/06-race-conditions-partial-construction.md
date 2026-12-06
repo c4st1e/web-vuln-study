@@ -12,8 +12,24 @@
 
 ## 풀이
 
-객체가 완전히 초기화되기 전의 중간 상태를 동시 요청으로 노린다(예: 비밀번호 설정 전 사용자 생성).
+사용자 생성 중 토큰이 DB에 저장되기 전 짧은 창에서, `null`/빈 배열이 유효 토큰으로 매칭되는 부분 생성(partial construction) 상태를 노린다.
+
+1. 등록은 `@ginandjuice.shop`만 가능하고 확인 링크가 필요한데 그 메일함에 접근 불가함을 확인한다.
+2. `/resources/static/users.js`에서 확인이 `POST /confirm?token=...`로 이뤄짐을 알아낸다.
+3. 토큰 파라미터 실험:
+   - 임의 값 → `Incorrect token`
+   - 제거 → `Missing parameter`
+   - 빈 값 → `Forbidden`(빈 문자열 패치됨)
+   - 빈 배열 → `Invalid token: Array`
+
+```
+POST /confirm?token[]=
+```
+
+4. 등록 요청(`POST /register`)과, 빈 배열 토큰의 확인 요청(`POST /confirm?token[]=`)을 Turbo Intruder single-packet으로 **동시** 다수 전송한다.
+5. 토큰이 아직 저장되지 않은(=null 상당) 순간에 빈 배열이 매칭되어 계정이 확인된다. 그 계정으로 로그인한다.
 
 ## 포인트
 
-- 고급 랩. 생성 중간 상태 접근이 핵심.
+- 객체(사용자)가 부분적으로만 생성된 사이 상태에서 토큰 필드가 미초기화(null)일 때, `token[]=`(빈 배열)이 그 값과 일치해 통과.
+- single-packet으로 레이스 창을 넓게 공략.

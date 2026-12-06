@@ -12,8 +12,13 @@
 
 ## 풀이
 
-애플리케이션 내부 캐시 계층을 겨냥해 오염된 응답을 저장시킨다.
+외부 캐시와 내부 캐시 2단 구조. 내부 캐시가 쿼리스트링을 unkeyed로 처리해, cache-buster를 붙여도 내부 캐시 조각이 오염된 채 남는다.
+
+1. 홈 `GET /`가 오라클. 쿼리 변경이 항상 반영 → 외부 캐시는 쿼리를 키에 포함. Param Miner로 동적 cache-buster 추가해 외부 캐시 우회.
+2. `X-Forwarded-Host`에 익스플로잇 서버 URL을 넣어 전송. 운이 맞으면 canonical·analytics.js·geolocate.js가 모두 내 URL로 바뀌지만, 보통은 geolocate.js만 그대로 남는다.
+3. 반복 전송하면 geolocate.js 조각도 내 URL로 덮인다 → 이 조각은 **내부 캐시**가 별도 저장(쿼리 unkeyed).
+4. `X-Forwarded-Host`를 제거하고 재전송해도 내부 캐시된 조각이 여전히 공격자 URL을 반영 → 정식 트래픽에 전파.
 
 ## 포인트
 
-- 고급 랩. 외부 캐시가 아닌 내부 계층이 표적.
+- 다단 캐시에서 내부 캐시의 unkeyed 쿼리를 이용하면, cache-buster로 외부 캐시를 우회하면서도 내부 캐시 조각을 영구 오염시킬 수 있다.

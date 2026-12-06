@@ -12,8 +12,19 @@
 
 ## 풀이
 
-이메일 등 필드에 아주 긴 값을 넣어 잘림이 발생하게 하고, 그로 인해 권한 도메인으로 해석되게 한다.
+`/admin`은 `DontWannaCry` 직원(=회사 이메일 도메인)만 접근 가능. 등록 시 이메일 길이 제한으로 도메인이 잘리는 불일치를 노린다.
+
+1. Discover content로 `/admin` 경로를 찾고, 접근 시 "DontWannaCry 사용자만 가능" 메시지와 등록 페이지의 회사 이메일 안내를 확인한다.
+2. 이메일 클라이언트에서 내 서브도메인 `@YOUR-EMAIL-ID.web-security-academy.net`을 확인한다.
+3. 로컬파트를 아주 길게(200자+) 만들어, 전체 길이가 잘리는 지점에 `@dontwannacry.com`을 끼운 형태로 등록한다:
+
+```
+very-long-string...@dontwannacry.com.YOUR-EMAIL-ID.web-security-academy.net
+```
+
+(서버가 길이 제한으로 도메인을 자르면 `@dontwannacry.com`만 남아 유효 직원으로 인식되지만, 실제 확인 메일은 내 메일서버로 도착하도록 구성)
+4. 확인 메일로 계정을 활성화하고 `/admin`에 접근해 carlos를 삭제한다.
 
 ## 포인트
 
-- 길이 제한/잘림의 불일치를 악용.
+- 입력 길이 처리의 불일치(저장은 자르고, 메일 전송은 전체 사용)로 도메인 검증을 우회.

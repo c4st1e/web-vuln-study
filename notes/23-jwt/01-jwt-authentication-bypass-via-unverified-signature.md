@@ -12,8 +12,14 @@
 
 ## 풀이
 
-페이로드의 `sub`/`username`을 administrator로 바꾸고 서명을 그대로(또는 비워) 전송.
+서버가 JWT 서명을 검증하지 않아, 페이로드만 바꿔도 통과한다.
+
+1. 로그인 후 `GET /my-account`의 세션 쿠키가 JWT임을 확인한다. Inspector로 페이로드를 보면 `sub`에 내 사용자명이 있다. 그 요청을 Repeater로 보낸다.
+2. 경로를 `/admin`으로 바꿔 보내면 관리자만 접근 가능(현재 거부).
+3. Inspector에서 `sub`를 `wiener` → `administrator`로 바꾸고 Apply changes(서명은 그대로 둔다).
+4. 다시 보내면 관리자 패널 접근 성공.
+5. 응답의 `/admin/delete?username=carlos`로 요청해 carlos 삭제.
 
 ## 포인트
 
-- 서버가 서명을 검증하지 않는 결함.
+- 서명 미검증이면 서명을 손대지 않고 `sub`만 바꿔 임의 사용자로 위장 가능.

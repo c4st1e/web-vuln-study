@@ -12,8 +12,16 @@
 
 ## 풀이
 
-`/robots.txt`에서 `/administrator-panel`을 찾아 접속 후 carlos 삭제.
+1. 랩 URL 뒤에 `/robots.txt`를 붙여 연다. `Disallow` 줄이 관리자 패널 경로를 노출한다.
+
+```
+/robots.txt
+→ Disallow: /administrator-panel
+```
+
+2. `/administrator-panel`로 접속한다.
+3. carlos를 삭제한다.
 
 ## 포인트
 
-- 관리자 기능이 인증 없이 노출된 경우.
+- 관리자 기능에 접근 통제가 전혀 없고, 경로만 `robots.txt`로 드러나 있어 그대로 접근 가능.

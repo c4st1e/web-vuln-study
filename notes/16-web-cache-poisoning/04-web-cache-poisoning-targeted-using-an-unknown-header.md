@@ -12,8 +12,14 @@
 
 ## 풀이
 
-Burp Param Miner로 unkeyed 헤더(예: `X-Host`)를 탐지 후 반영/캐시.
+Param Miner로 숨은 입력 헤더 `X-Host`를 찾는다. 이 값이 JS import의 절대 URL 생성에 쓰인다.
+
+1. 홈 `GET /` 요청에 Param Miner "Guess headers" → `X-Host` 헤더 발견.
+2. Repeater로 보내 cache-buster 추가 후 `X-Host: example.com`을 넣으면, `/resources/js/tracking.js`를 불러오는 URL이 이 값으로 동적 생성됨을 확인.
+3. 익스플로잇 서버 파일명을 `/resources/js/tracking.js`로, body에 `alert(document.cookie)`를 넣어 저장.
+4. 요청에 `X-Host: YOUR-EXPLOIT-SERVER-ID.exploit-server.net`을 넣고, 내 익스플로잇 URL이 반영 + `X-Cache: hit`가 될 때까지 전송.
+5. cache-buster 제거 후 재전송으로 정식 캐시 오염.
 
 ## 포인트
 
-- 숨은 헤더 발견이 관건.
+- 특정 사용자군을 겨냥한 캐시 오염: 숨은 헤더(`X-Host`)가 리소스 URL 생성에 쓰이면, 그 import를 공격자 서버로 돌려 XSS.

@@ -12,8 +12,21 @@ CSP가 걸려 있지만 CSP 설정을 우회할 여지가 있다.
 
 ## 풀이
 
-반사되는 파라미터가 CSP에 영향을 주거나, 허용된 출처/JSONP를 악용해 스크립트를 로드한다.
+검색 기능에 반사 XSS가 있지만 CSP가 스크립트 실행을 막는다. 응답의 `Content-Security-Policy` 헤더를 보면 `report-uri` 디렉티브가 `token` 쿼리 파라미터 값을 그대로 정책 문자열에 넣는다. 이 `token`을 통해 내가 원하는 CSP 디렉티브를 정책에 끼워 넣을 수 있다.
+
+`script-src-elem` 디렉티브로 기존 `script-src` 규칙을 덮어쓰고 `'unsafe-inline'`을 허용시키면 인라인 스크립트가 실행된다.
+
+```
+/?search=<script>alert(1)</script>&token=;script-src-elem 'unsafe-inline'
+```
+
+URL 인코딩하면:
+
+```
+/?search=%3Cscript%3Ealert%281%29%3C%2Fscript%3E&token=;script-src-elem%20%27unsafe-inline%27
+```
 
 ## 포인트
 
-- 고급 랩. 해당 랩의 CSP 지시문을 분석해 허용된 경로(예: 신뢰 도메인의 JSONP)를 찾는 것이 핵심.
+- 사용자 입력이 CSP 정책 문자열 자체에 반영되면 공격자가 디렉티브를 주입해 CSP를 스스로 무력화할 수 있다.
+- `script-src-elem`은 script 요소에만 적용되며 기존 `script-src`를 덮어써서 `'unsafe-inline'`을 되살린다.
