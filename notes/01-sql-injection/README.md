@@ -139,24 +139,24 @@ administrator'--
 
 | 상태 | 난이도 | 랩 | 노트 |
 |:---:|---|---|---|
-| ⬜ | 🟢 초급 | [WHERE 절의 SQL 인젝션 취약점으로 숨겨진 데이터 조회하기](https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data) | |
-| ⬜ | 🟢 초급 | [SQL 인젝션 취약점으로 로그인 우회하기](https://portswigger.net/web-security/sql-injection/lab-login-bypass) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle에서 데이터베이스 종류와 버전 조회하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-oracle) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 공격: MySQL·Microsoft에서 데이터베이스 종류와 버전 조회하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-mysql-microsoft) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle 외 데이터베이스에서 DB 내용 나열하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle에서 DB 내용 나열하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-oracle) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 쿼리가 반환하는 컬럼 수 알아내기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 텍스트를 담는 컬럼 찾기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-find-column-containing-text) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 다른 테이블의 데이터 가져오기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-data-from-other-tables) | |
-| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 한 컬럼에 여러 값 담아 가져오기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-multiple-values-in-single-column) | |
-| ⬜ | 🟡 중급 | [조건부 응답을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses) | |
-| ⬜ | 🟡 중급 | [조건부 에러를 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-conditional-errors) | |
-| ⬜ | 🟡 중급 | [에러 메시지가 보이는 에러 기반 SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-sql-injection-visible-error-based) | |
-| ⬜ | 🟡 중급 | [시간 지연을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-time-delays) | |
-| ⬜ | 🟡 중급 | [시간 지연으로 정보를 빼내는 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-time-delays-info-retrieval) | |
-| ⬜ | 🟡 중급 | [OOB(Out-of-band) 상호작용을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band) | |
-| ⬜ | 🟡 중급 | [OOB로 데이터를 유출하는 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band-data-exfiltration) | |
-| ⬜ | 🟡 중급 | [XML 인코딩으로 필터를 우회하는 SQL 인젝션](https://portswigger.net/web-security/sql-injection/lab-sql-injection-with-filter-bypass-via-xml-encoding) | |
+| ⬜ | 🟢 초급 | [WHERE 절의 SQL 인젝션 취약점으로 숨겨진 데이터 조회하기](https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data) |[풀이](01-retrieve-hidden-data.md) |
+| ⬜ | 🟢 초급 | [SQL 인젝션 취약점으로 로그인 우회하기](https://portswigger.net/web-security/sql-injection/lab-login-bypass) |[풀이](02-login-bypass.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle에서 데이터베이스 종류와 버전 조회하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-oracle) |[풀이](03-db-version-oracle.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 공격: MySQL·Microsoft에서 데이터베이스 종류와 버전 조회하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-querying-database-version-mysql-microsoft) |[풀이](04-db-version-mysql-mssql.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle 외 데이터베이스에서 DB 내용 나열하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-non-oracle) |[풀이](05-list-contents-non-oracle.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 공격: Oracle에서 DB 내용 나열하기](https://portswigger.net/web-security/sql-injection/examining-the-database/lab-listing-database-contents-oracle) |[풀이](06-list-contents-oracle.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 쿼리가 반환하는 컬럼 수 알아내기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns) |[풀이](07-union-columns.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 텍스트를 담는 컬럼 찾기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-find-column-containing-text) |[풀이](08-union-text-column.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 다른 테이블의 데이터 가져오기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-data-from-other-tables) |[풀이](09-union-other-tables.md) |
+| ⬜ | 🟡 중급 | [SQL 인젝션 UNION 공격: 한 컬럼에 여러 값 담아 가져오기](https://portswigger.net/web-security/sql-injection/union-attacks/lab-retrieve-multiple-values-in-single-column) |[풀이](10-union-single-column.md) |
+| ⬜ | 🟡 중급 | [조건부 응답을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-conditional-responses) |[풀이](11-blind-conditional-responses.md) |
+| ⬜ | 🟡 중급 | [조건부 에러를 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-conditional-errors) |[풀이](12-blind-conditional-errors.md) |
+| ⬜ | 🟡 중급 | [에러 메시지가 보이는 에러 기반 SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-sql-injection-visible-error-based) |[풀이](13-visible-error-based.md) |
+| ⬜ | 🟡 중급 | [시간 지연을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-time-delays) |[풀이](14-time-delays.md) |
+| ⬜ | 🟡 중급 | [시간 지연으로 정보를 빼내는 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-time-delays-info-retrieval) |[풀이](15-time-delays-info-retrieval.md) |
+| ⬜ | 🟡 중급 | [OOB(Out-of-band) 상호작용을 이용한 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band) |[풀이](16-oob-interaction.md) |
+| ⬜ | 🟡 중급 | [OOB로 데이터를 유출하는 Blind SQL 인젝션](https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band-data-exfiltration) |[풀이](17-oob-data-exfiltration.md) |
+| ⬜ | 🟡 중급 | [XML 인코딩으로 필터를 우회하는 SQL 인젝션](https://portswigger.net/web-security/sql-injection/lab-sql-injection-with-filter-bypass-via-xml-encoding) |[풀이](18-filter-bypass-xml-encoding.md) |
 
 ## 참고
 
