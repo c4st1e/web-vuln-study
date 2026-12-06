@@ -12,14 +12,18 @@ SameSite Strict를 사이트 내 클라이언트 리다이렉트로 우회.
 
 ## 풀이
 
-사이트 안의 클라이언트 측 리다이렉트 가젯을 거치면 요청이 same-site로 간주된다.
+세션 쿠키가 `SameSite=Strict`다. 사이트 내부의 **클라이언트 측 리다이렉트 가젯**을 경유하면 최종 요청이 same-site로 간주돼 쿠키가 붙는다.
+
+1. 댓글 작성 시 `/post/comment/confirmation?postId=x`로 갔다가 몇 초 뒤 글로 돌아오는데, 이 리다이렉트가 `commentConfirmationRedirect.js`로 **클라이언트 측** 처리되고 `postId`로 경로를 동적 구성함을 확인.
+2. `postId`에 임의 문자열을 넣으면 `/post/<그문자열>`로 리다이렉트됨을 확인. 경로 트래버설을 주입:
 
 ```
-https://VICTIM/post/comment/confirmation?postId=../../my-account/change-email?email=evil@a.com
+/post/comment/confirmation?postId=1/../../my-account/change-email?email=attacker@evil.net
 ```
 
-(리다이렉트 가젯에 맞게 조정)
+브라우저가 URL을 정규화해 `/my-account/change-email`로 이동 → same-site 요청이라 Strict 쿠키가 붙는다.
+3. 익스플로잇 서버에서 이 URL로 top-level 네비게이션시키는 스크립트를 전달한다.
 
 ## 포인트
 
-- 온사이트 리다이렉트를 경유해 Strict 제약을 피한다.
+- 온사이트 클라이언트 리다이렉트를 디딤돌로 삼으면 최종 네비게이션이 same-site가 되어 Strict 쿠키 제약을 우회.

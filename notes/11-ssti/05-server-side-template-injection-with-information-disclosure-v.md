@@ -12,10 +12,23 @@
 
 ## 풀이
 
+Django 템플릿. 퍼즈로 엔진을 식별하고 `{% debug %}`로 접근 가능한 객체를 보고 `settings.SECRET_KEY`를 출력한다.
+
+1. 상품 설명 템플릿을 편집해 퍼즈 문자열을 넣어 에러로 Django임을 확인:
+
+```
+${{<%[%'"}}%\
+```
+
+2. `{% debug %}`를 넣고 저장 → 접근 가능한 객체 목록에 `settings`가 있음을 확인.
+3. SECRET_KEY 출력:
+
 ```
 {{settings.SECRET_KEY}}
 ```
 
+4. 저장 후 출력된 secret key를 "Submit solution"에 제출.
+
 ## 포인트
 
-- RCE가 막혀도 노출된 객체 속성으로 비밀값을 읽는다.
+- 템플릿 엔진 식별 → 내장 디버그 태그로 노출 객체 탐색 → `settings.SECRET_KEY` 정보 노출.

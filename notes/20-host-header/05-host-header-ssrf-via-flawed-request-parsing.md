@@ -12,13 +12,25 @@
 
 ## 풀이
 
-절대 URL + Host 조합 등 파싱 차이를 이용해 내부로 요청을 돌린다.
+Host 헤더 수정은 차단되지만, **요청선에 절대 URL**을 넣으면 그쪽이 검증되고 Host 헤더는 SSRF에 쓰인다.
+
+1. Host를 바꾸면 차단됨을 확인. 대신 요청선을 절대 URL로:
 
 ```
-GET http://192.168.0.1/admin HTTP/1.1
-Host: VICTIM
+GET https://YOUR-LAB-ID.web-security-academy.net/ HTTP/1.1
 ```
+
+이때는 Host를 바꿔도 차단되지 않고 타임아웃 → 절대 URL이 검증 대상.
+2. Host를 Collaborator로 바꿔 전송 → 상호작용 수신(SSRF 확인):
+
+```
+GET https://YOUR-LAB-ID.web-security-academy.net/ HTTP/1.1
+Host: BURP-COLLABORATOR-SUBDOMAIN
+```
+
+3. Intruder로 "Update Host header" 끄고 Host로 `192.168.0.0/24`를 스캔해 관리자 인터페이스 IP를 찾는다.
+4. Repeater에서 요청선 절대 URL에 `/admin`을 붙여 접근하고 carlos를 삭제한다.
 
 ## 포인트
 
-- 프론트의 비표준 파싱을 악용.
+- 파싱 불일치: 검증기는 요청선 절대 URL을, 백엔드 라우팅은 Host를 사용 → Host로 내부 SSRF.

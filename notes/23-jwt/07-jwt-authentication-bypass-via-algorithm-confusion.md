@@ -12,12 +12,19 @@
 
 ## 풀이
 
-서버 공개키를 얻어 HMAC 비밀로 사용, HS256으로 토큰을 서명.
+RS256 공개키가 `/jwks.json`에 노출돼 있다. 이 공개키를 HMAC 비밀로 사용하는 알고리즘 혼동(RS256→HS256).
 
-```
-jwt_tool token -X k -pk public.pem
-```
+**Part 1 — 공개키 획득:** JWT Editor 설치. `/jwks.json`에서 JWK Set의 공개키 JWK 객체를 복사(주변 배열 문자 제외).
+
+**Part 2 — 악성 서명키 생성:**
+1. JWT Editor Keys → New RSA Key → JWK 옵션으로 복사한 JWK 붙여넣기 → 저장.
+2. 그 키 우클릭 → **Copy Public Key as PEM**.
+3. Decoder로 이 PEM을 Base64 인코딩해 복사.
+4. New Symmetric Key → Generate → `k` 값을 방금의 Base64(PEM)로 교체 → 저장.
+
+**Part 3 — 토큰 서명:** `GET /admin`의 JSON Web Token 탭에서 header `alg`를 `HS256`, payload `sub`를 `administrator`로. 하단 Sign → 위 대칭키 선택, "Don't modify header" 유지 → OK. 전송 후 `/admin/delete?username=carlos`.
 
 ## 포인트
 
-- 고급 랩. 공개키를 HMAC 키로 오용하게 만드는 결함.
+- 공개키(PEM)를 HMAC 대칭 비밀로 써서 RS256→HS256 혼동. 서버가 같은 공개키로 HMAC 검증하면 통과.
+- 08(no exposed key)과 달리 공개키가 `/jwks.json`에 바로 노출돼 sig2n이 불필요.

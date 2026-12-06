@@ -12,12 +12,19 @@
 
 ## 풀이
 
-Host를 내부 주소로 바꿔 프론트가 내부로 라우팅하게 한다.
+프런트엔드가 Host 헤더로 백엔드 라우팅을 결정해 라우팅 기반 SSRF가 된다.
+
+1. `GET /`의 Host 값을 Collaborator 페이로드로 바꿔 전송 → Collaborator에 HTTP 상호작용이 오면 임의 서버로 요청을 보낼 수 있음(SSRF) 확인.
+2. `GET /`를 Intruder로 보내 "Update Host header to match target"을 끄고, Host를 내부 IP 대역으로 스캔:
 
 ```
-Host: 192.168.0.1
+Host: 192.168.0.§0§
 ```
+
+Numbers 페이로드 0–255로 공격.
+3. 결과를 Status로 정렬 → 한 요청만 `/admin`으로 302 리다이렉트되는 IP를 찾는다.
+4. 그 요청을 Repeater로 보내 요청선을 `GET /admin`으로 바꿔 관리자 패널에 접근하고, 삭제 폼으로 carlos를 삭제한다.
 
 ## 포인트
 
-- Host가 백엔드 라우팅 대상으로 쓰이는 결함.
+- Host 헤더가 내부 라우팅 목적지를 정하면, 내부 IP를 넣어 관리자 전용 백엔드에 도달(SSRF)한다.

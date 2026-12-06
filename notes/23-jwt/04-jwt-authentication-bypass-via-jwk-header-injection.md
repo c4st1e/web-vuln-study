@@ -12,12 +12,14 @@ jwk 헤더 인젝션으로 우회.
 
 ## 풀이
 
-공격자 키쌍을 만들어 헤더 `jwk`에 공개키를 심고 그 키로 서명.
+서버가 JWT 헤더의 `jwk`(내장 공개키)를 그대로 신뢰해 서명을 검증한다. 내 키로 서명하고 그 공개키를 헤더에 심는다.
 
-```
-jwt_tool token -X i   (jwk 주입)
-```
+1. JWT Editor 설치. 로그인 후 `/my-account` JWT를 Repeater로, 경로 `/admin`은 관리자만 접근 가능 확인.
+2. JWT Editor Keys → New RSA Key → Generate로 키쌍 생성.
+3. `GET /admin` 요청의 JSON Web Token 탭에서 payload `sub`를 `administrator`로 변경.
+4. 하단 Attack → **Embedded JWK** → 방금 만든 RSA 키 선택. 헤더에 `jwk` 파라미터(내 공개키)가 추가됨.
+5. 전송 → 관리자 패널 접근. `/admin/delete?username=carlos`로 삭제.
 
 ## 포인트
 
-- 서버가 토큰 내장 jwk를 신뢰하는 결함.
+- 서버가 토큰에 담긴 `jwk`로 검증하면, 공격자가 자기 키로 서명하고 그 공개키를 동봉해 임의 토큰을 위조할 수 있다.
