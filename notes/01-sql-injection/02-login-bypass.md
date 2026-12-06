@@ -7,9 +7,11 @@
 > 테이블·컬럼명, 컬럼 수는 인스턴스마다 다를 수 있으니 직접 확인하며 값을 맞추세요.
 
 ## 목표
+
 `administrator` 계정의 비밀번호를 몰라도 로그인한다.
 
 ## 정찰
+
 로그인 쿼리는 대략 이렇다.
 
 ```sql
@@ -17,6 +19,7 @@ SELECT * FROM users WHERE username = 'wiener' AND password = 'peter'
 ```
 
 ## 풀이
+
 username 필드에 주석을 넣어 비밀번호 조건을 지운다.
 
 ```
@@ -33,4 +36,5 @@ SELECT * FROM users WHERE username = 'administrator'--' AND password = '...'
 `--` 뒤가 주석이 되어 비밀번호 검사가 사라지고, administrator로 로그인된다.
 
 ## 포인트
+
 - 비밀번호 쪽이 아니라 **username 쪽**에 인젝션해야 비밀번호 조건을 주석으로 지울 수 있다.

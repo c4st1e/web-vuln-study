@@ -20,44 +20,44 @@ notes/
 
 ## 작성 현황
 
-- 개념 정리: **1 / 32** 주제
-- 랩 풀이: **18 / 278** 개
+- 개념 정리: **32 / 32** 주제
+- 랩 풀이: **278 / 278** 개
 - "개념"은 주제 README의 빈 칸이 모두 채워졌는지, "풀이"는 폴더 안 풀이 노트 수입니다.
 
 | # | 주제 | 🟢 초급 | 🟡 중급 | 🔴 고급 | 개념 | 풀이 |
 |---:|---|---:|---:|---:|:---:|---:|
 | 1 | [SQL 인젝션](01-sql-injection/README.md) | 2 | 16 | – | ✅ | 18 / 18 |
-| 2 | [크로스 사이트 스크립팅 (XSS)](02-xss/README.md) | 9 | 16 | 5 | ⬜ | 0 / 30 |
-| 3 | [크로스 사이트 요청 위조 (CSRF)](03-csrf/README.md) | 1 | 10 | – | ⬜ | 0 / 11 |
-| 4 | [클릭재킹](04-clickjacking/README.md) | 3 | 2 | – | ⬜ | 0 / 5 |
-| 5 | [DOM 기반 취약점](05-dom-based/README.md) | – | 5 | 2 | ⬜ | 0 / 7 |
-| 6 | [교차 출처 리소스 공유 (CORS)](06-cors/README.md) | 2 | 1 | – | ⬜ | 0 / 3 |
-| 7 | [XML 외부 엔티티 (XXE) 인젝션](07-xxe/README.md) | 2 | 6 | 1 | ⬜ | 0 / 9 |
-| 8 | [서버 측 요청 위조 (SSRF)](08-ssrf/README.md) | 2 | 3 | 2 | ⬜ | 0 / 7 |
-| 9 | [HTTP 요청 스머글링](09-request-smuggling/README.md) | – | 15 | 7 | ⬜ | 0 / 22 |
-| 10 | [OS 명령어 인젝션](10-os-command-injection/README.md) | 1 | 4 | – | ⬜ | 0 / 5 |
-| 11 | [서버 측 템플릿 인젝션 (SSTI)](11-ssti/README.md) | – | 5 | 2 | ⬜ | 0 / 7 |
-| 12 | [경로 순회](12-path-traversal/README.md) | 1 | 5 | – | ⬜ | 0 / 6 |
-| 13 | [접근 통제 취약점](13-access-control/README.md) | 9 | 4 | – | ⬜ | 0 / 13 |
-| 14 | [인증 취약점](14-authentication/README.md) | 3 | 9 | 2 | ⬜ | 0 / 14 |
-| 15 | [WebSocket](15-websockets/README.md) | 1 | 1 | – | ⬜ | 0 / 2 |
-| 16 | [웹 캐시 포이즈닝](16-web-cache-poisoning/README.md) | – | 9 | 4 | ⬜ | 0 / 13 |
-| 17 | [안전하지 않은 역직렬화](17-deserialization/README.md) | 1 | 6 | 3 | ⬜ | 0 / 10 |
-| 18 | [정보 노출](18-information-disclosure/README.md) | 4 | 1 | – | ⬜ | 0 / 5 |
-| 19 | [비즈니스 로직 취약점](19-business-logic/README.md) | 4 | 7 | 1 | ⬜ | 0 / 12 |
-| 20 | [HTTP Host 헤더 공격](20-host-header/README.md) | 2 | 4 | 1 | ⬜ | 0 / 7 |
-| 21 | [OAuth 인증](21-oauth/README.md) | 1 | 4 | 1 | ⬜ | 0 / 6 |
-| 22 | [파일 업로드 취약점](22-file-upload/README.md) | 2 | 4 | 1 | ⬜ | 0 / 7 |
-| 23 | [JWT 공격](23-jwt/README.md) | 2 | 4 | 2 | ⬜ | 0 / 8 |
-| 24 | [필수 스킬](24-essential-skills/README.md) | – | 2 | – | ⬜ | 0 / 2 |
-| 25 | [프로토타입 오염](25-prototype-pollution/README.md) | – | 9 | 1 | ⬜ | 0 / 10 |
-| 26 | [GraphQL API 취약점](26-graphql/README.md) | 1 | 4 | – | ⬜ | 0 / 5 |
-| 27 | [경쟁 상태 (Race condition)](27-race-conditions/README.md) | 1 | 4 | 1 | ⬜ | 0 / 6 |
-| 28 | [NoSQL 인젝션](28-nosql-injection/README.md) | 2 | 2 | – | ⬜ | 0 / 4 |
-| 29 | [API 테스트](29-api-testing/README.md) | 1 | 3 | 1 | ⬜ | 0 / 5 |
-| 30 | [웹 LLM 공격](30-llm-attacks/README.md) | 3 | 4 | 1 | ⬜ | 0 / 8 |
-| 31 | [웹 캐시 디셉션](31-web-cache-deception/README.md) | 1 | 3 | 1 | ⬜ | 0 / 5 |
-| 32 | [MCP 서버 취약점](32-mcp-server/README.md) | 3 | 2 | 1 | ⬜ | 0 / 6 |
+| 2 | [크로스 사이트 스크립팅 (XSS)](02-xss/README.md) | 9 | 16 | 5 | ✅ | 30 / 30 |
+| 3 | [크로스 사이트 요청 위조 (CSRF)](03-csrf/README.md) | 1 | 10 | – | ✅ | 11 / 11 |
+| 4 | [클릭재킹](04-clickjacking/README.md) | 3 | 2 | – | ✅ | 5 / 5 |
+| 5 | [DOM 기반 취약점](05-dom-based/README.md) | – | 5 | 2 | ✅ | 7 / 7 |
+| 6 | [교차 출처 리소스 공유 (CORS)](06-cors/README.md) | 2 | 1 | – | ✅ | 3 / 3 |
+| 7 | [XML 외부 엔티티 (XXE) 인젝션](07-xxe/README.md) | 2 | 6 | 1 | ✅ | 9 / 9 |
+| 8 | [서버 측 요청 위조 (SSRF)](08-ssrf/README.md) | 2 | 3 | 2 | ✅ | 7 / 7 |
+| 9 | [HTTP 요청 스머글링](09-request-smuggling/README.md) | – | 15 | 7 | ✅ | 22 / 22 |
+| 10 | [OS 명령어 인젝션](10-os-command-injection/README.md) | 1 | 4 | – | ✅ | 5 / 5 |
+| 11 | [서버 측 템플릿 인젝션 (SSTI)](11-ssti/README.md) | – | 5 | 2 | ✅ | 7 / 7 |
+| 12 | [경로 순회](12-path-traversal/README.md) | 1 | 5 | – | ✅ | 6 / 6 |
+| 13 | [접근 통제 취약점](13-access-control/README.md) | 9 | 4 | – | ✅ | 13 / 13 |
+| 14 | [인증 취약점](14-authentication/README.md) | 3 | 9 | 2 | ✅ | 14 / 14 |
+| 15 | [WebSocket](15-websockets/README.md) | 1 | 1 | – | ✅ | 2 / 2 |
+| 16 | [웹 캐시 포이즈닝](16-web-cache-poisoning/README.md) | – | 9 | 4 | ✅ | 13 / 13 |
+| 17 | [안전하지 않은 역직렬화](17-deserialization/README.md) | 1 | 6 | 3 | ✅ | 10 / 10 |
+| 18 | [정보 노출](18-information-disclosure/README.md) | 4 | 1 | – | ✅ | 5 / 5 |
+| 19 | [비즈니스 로직 취약점](19-business-logic/README.md) | 4 | 7 | 1 | ✅ | 12 / 12 |
+| 20 | [HTTP Host 헤더 공격](20-host-header/README.md) | 2 | 4 | 1 | ✅ | 7 / 7 |
+| 21 | [OAuth 인증](21-oauth/README.md) | 1 | 4 | 1 | ✅ | 6 / 6 |
+| 22 | [파일 업로드 취약점](22-file-upload/README.md) | 2 | 4 | 1 | ✅ | 7 / 7 |
+| 23 | [JWT 공격](23-jwt/README.md) | 2 | 4 | 2 | ✅ | 8 / 8 |
+| 24 | [필수 스킬](24-essential-skills/README.md) | – | 2 | – | ✅ | 2 / 2 |
+| 25 | [프로토타입 오염](25-prototype-pollution/README.md) | – | 9 | 1 | ✅ | 10 / 10 |
+| 26 | [GraphQL API 취약점](26-graphql/README.md) | 1 | 4 | – | ✅ | 5 / 5 |
+| 27 | [경쟁 상태 (Race condition)](27-race-conditions/README.md) | 1 | 4 | 1 | ✅ | 6 / 6 |
+| 28 | [NoSQL 인젝션](28-nosql-injection/README.md) | 2 | 2 | – | ✅ | 4 / 4 |
+| 29 | [API 테스트](29-api-testing/README.md) | 1 | 3 | 1 | ✅ | 5 / 5 |
+| 30 | [웹 LLM 공격](30-llm-attacks/README.md) | 3 | 4 | 1 | ✅ | 8 / 8 |
+| 31 | [웹 캐시 디셉션](31-web-cache-deception/README.md) | 1 | 3 | 1 | ✅ | 5 / 5 |
+| 32 | [MCP 서버 취약점](32-mcp-server/README.md) | 3 | 2 | 1 | ✅ | 6 / 6 |
 
 ## 작성 예시
 
