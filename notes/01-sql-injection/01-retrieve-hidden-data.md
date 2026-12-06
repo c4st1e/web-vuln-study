@@ -1,7 +1,7 @@
 # WHERE 절의 SQL 인젝션으로 숨겨진 데이터 조회
 
 - 원문: [Lab](https://portswigger.net/web-security/sql-injection/lab-retrieve-hidden-data)
-- 주제: SQL injection · 난이도: 초급
+- 난이도: 🟢 초급
 
 > 실제 라이브 인스턴스에서 직접 푼 기록이 아니라, 랩의 동작 방식을 바탕으로 정리한 풀이입니다.
 > 테이블·컬럼명, 컬럼 수는 인스턴스마다 다를 수 있으니 직접 확인하며 값을 맞추세요.
